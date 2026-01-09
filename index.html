@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Welcome Modal ===== -->
+<div class="modal active" id="welcomeModal">
+  <div class="modal-content">
+    <h2>Welcome to To Do List Website</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="saveName()">Start</button>
+  </div>
+</div>
+
+<!-- ===== Add/Edit Modal ===== -->
+<div class="modal" id="taskModal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Add Task</h3>
+    <input type="text" id="taskName" placeholder="Task name">
+    <input type="date" id="taskDate">
+    <div class="modal-actions">
+      <button onclick="closeTaskModal()">Cancel</button>
+      <button onclick="saveTask()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Layout ===== -->
+<div class="container">
+  <!-- Sidebar -->
+  <aside>
+    <div class="profile">
+      👤 <span id="username"></span>
+    </div>
+    <button onclick="showTodo()">To-Do 📝 </button>
+    <button onclick="showSetting()">Theme ⚙</button>
+
+    <div class="footer">Created by Keisha</div>
+  </aside>
+
+  <!-- Main -->
+  <main>
+    <!-- Header -->
+    <div class="top-bar">
+      <input type="text" id="searchInput" placeholder="Search task..." oninput="renderTasks()">
+      <div class="filter">
+        <button onclick="setFilter('all')">All</button>
+        <button onclick="setFilter('overdue')">Overdue</button>
+        <button onclick="setFilter('pending')">Pending</button>
+        <button onclick="setFilter('done')">Done</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="taskList"></tbody>
+    </table>
+
+    <button class="add-btn" onclick="openTaskModal()">Add +</button>
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
